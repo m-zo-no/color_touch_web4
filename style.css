@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans",
+               "Yu Gothic", sans-serif;
+  color: #395443;
+  background: #d4ebd5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, a { font: inherit; touch-action: manipulation; }
+
+#game {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  padding: max(5px, env(safe-area-inset-top))
+           max(5px, env(safe-area-inset-right))
+           max(5px, env(safe-area-inset-bottom))
+           max(5px, env(safe-area-inset-left));
+}
+#board {
+  position: relative;
+  width: min(98vw, 158vh, 1450px);
+  width: min(98vw, 158dvh, 1450px);
+  aspect-ratio: 5 / 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e0f7de;
+  overflow: hidden;
+  border-radius: 12px;
+  container-type: inline-size;
+}
+#info { min-width: 0; }
+#screen, #album {
+  height: 100%;
+  padding: 2.1cqw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: .7cqw;
+}
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: 3.65cqw; }
+h2 { font-size: 3cqw; }
+p { font-size: 2.05cqw; line-height: 1.5; }
+.small { font-size: 1.5cqw; color: #5a7661; }
+.green { color: #22854a; }
+.card, .instruction {
+  width: 100%;
+  background: #f7fff1;
+  border: .26cqw solid #54745b;
+  border-radius: 1.7cqw;
+  padding: 1.6cqw .7cqw;
+}
+.instruction {
+  background: #fffbd8;
+  border: .65cqw solid #efbd18;
+  font-size: 4.3cqw;
+  font-weight: 750;
+  line-height: 1.5;
+  padding-top: 2cqw;
+}
+rt { font-size: .33em; }
+.colors {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.color { font-size: 6.5cqw; font-weight: bold; }
+.color small {
+  display: block;
+  color: #5a7661;
+  font-size: 1.7cqw;
+}
+button, .download {
+  max-width: 100%;
+  border: .23cqw solid #54745b;
+  border-radius: 1.3cqw;
+  background: #fffff6;
+  color: #395443;
+  font-weight: bold;
+  font-size: 2cqw;
+  padding: 1cqw 1.7cqw;
+  cursor: pointer;
+}
+button:active, .download:active { background: #ddf0d9; }
+button.minor { font-size: 1.45cqw; padding: .55cqw 1cqw; }
+.meter {
+  height: 1.35cqw;
+  width: 80%;
+  border-radius: 1cqw;
+  overflow: hidden;
+  background: #bc dabb;
+  background: #bcdabb;
+}
+#bar { width: 0; height: 100%; background: #22854a; }
+.big { font-size: 5.5cqw; }
+#cameraPanel { position: relative; background: #263c2c; }
+#camera, #overlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#overlay { pointer-events: none; }
+#album { position: absolute; inset: 0; background: #e0f7de; }
+.photos {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  gap: 1cqw;
+}
+.photos figure {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.photos figcaption { font-size: 1.7cqw; padding: .4cqw; }
+.photos button {
+  padding: 0;
+  min-height: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+}
+.photos img, .zoomPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.zoomPhoto { flex: 1; min-height: 0; }
+.actions { display: flex; justify-content: center; gap: 1cqw; }
+.download { text-decoration: none; }
+#orientation { display: none; }
+@media (orientation: portrait) {
+  #orientation {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+}
